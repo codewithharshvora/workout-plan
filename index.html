@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4-Day Fat Loss & Aesthetics Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #085041;
+    --green-mid: #0F6E56;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C447C;
+    --pink-light: #FBEAF0;
+    --pink-dark: #72243E;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --surface3: #222222;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f0f0ee;
+    --text-secondary: #888884;
+    --text-muted: #555551;
+    --radius: 10px;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+  .nav-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 1.5rem 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: rgba(29,158,117,0.1);
+    border: 1px solid rgba(29,158,117,0.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .metric {
+    background: var(--surface);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SCHEDULE STRIP */
+  .schedule-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    overflow-x: auto;
+  }
+  .schedule-inner {
+    display: flex;
+    gap: 6px;
+    max-width: 960px;
+    margin: 0 auto;
+    min-width: 420px;
+  }
+  .sched-day {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .sched-day.active-day {
+    background: rgba(29,158,117,0.12);
+    border-color: rgba(29,158,117,0.35);
+  }
+  .sched-day .sday { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
+  .sched-day .sname { font-size: 11px; font-weight: 600; margin-top: 3px; color: var(--text-secondary); }
+  .sched-day.active-day .sname { color: var(--green); }
+  .sched-day.rest-day .sname { color: var(--text-muted); }
+
+  /* MAIN CONTENT */
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* DAY TABS */
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .day-tab {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .day-tab:hover { background: var(--surface2); color: var(--text); }
+  .day-tab.active {
+    background: rgba(29,158,117,0.12);
+    border-color: rgba(29,158,117,0.4);
+    color: var(--green);
+  }
+
+  /* DAY PANEL */
+  .day-panel { display: none; }
+  .day-panel.visible { display: block; }
+
+  .day-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .day-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .day-focus {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .warmup-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface2);
+    border-left: 2px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .warmup-note svg { flex-shrink: 0; margin-top: 1px; color: var(--green); }
+
+  /* EXERCISES */
+  .exercise-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ex-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    align-items: start;
+    transition: border-color 0.15s;
+  }
+  .ex-card:hover { border-color: var(--border-strong); }
+  .ex-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.1);
+    border: 1px solid rgba(29,158,117,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+  }
+  .ex-body {}
+  .ex-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .ex-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .ex-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+  .tag-sets { background: rgba(29,158,117,0.1); color: #5DCAA5; }
+  .tag-reps { background: rgba(239,159,39,0.1); color: var(--amber); }
+  .tag-rest { background: var(--surface3); color: var(--text-secondary); }
+  .tag-tip { background: rgba(212,83,126,0.1); color: #ED93B1; }
+  .tag-cardio { background: rgba(55,138,221,0.1); color: #85B7EB; }
+
+  /* PRINCIPLES */
+  .principles {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .principles-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .principle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .principle-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(29,158,117,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  .principle-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .principle-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  footer span { color: var(--green); }
+
+  /* RESPONSIVE — MOBILE FIRST FIXES */
+  @media (max-width: 640px) {
+    /* Nav */
+    nav { padding: 0 1rem; height: 50px; }
+    .nav-badge { font-size: 10px; letter-spacing: 0.03em; }
+
+    /* Hero */
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .hero-sub { font-size: 14px; }
+
+    /* Metrics: 2x2 grid on mobile */
+    .metrics { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+    .metric { padding: 1rem 0.75rem; }
+    .metric-val { font-size: 18px; }
+    .metric-label { font-size: 10px; }
+
+    /* Schedule strip: no min-width, wraps naturally */
+    .schedule-strip { padding: 0.75rem 1rem; }
+    .schedule-inner { min-width: unset; gap: 4px; }
+    .sched-day { padding: 7px 2px; }
+    .sched-day .sday { font-size: 9px; }
+    .sched-day .sname { font-size: 10px; }
+
+    /* Main */
+    main { padding: 1.5rem 1rem 3rem; }
+
+    /* Tabs: 2 per row, equal width */
+    .day-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .day-tab { font-size: 12px; padding: 9px 8px; text-align: center; border-radius: 8px; }
+
+    /* Day header */
+    .day-title { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+
+    /* Exercise cards */
+    .ex-card { grid-template-columns: 26px 1fr; gap: 10px; padding: 12px; }
+    .ex-num { width: 26px; height: 26px; font-size: 11px; flex-shrink: 0; }
+    .ex-name { font-size: 13px; }
+    .ex-desc { font-size: 12px; }
+    .tag { font-size: 10px; padding: 2px 7px; }
+
+    /* Warmup note */
+    .warmup-note { font-size: 12px; padding: 9px 12px; }
+
+    /* Principles */
+    .principles-grid { grid-template-columns: 1fr; gap: 8px; }
+    .principles-title { font-size: 1.4rem; }
+
+    /* Footer */
+    footer { font-size: 11px; padding: 1.5rem 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">FitPlan</div>
+  <div class="nav-badge">Intermediate · 4 days/week</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Gym · Full Equipment</div>
+  <h1>Fat Loss &<br><span>Aesthetics</span><br>Plan</h1>
+  <p class="hero-sub">A 4-day upper-lower split designed for fat loss, V-taper development, and arm definition.</p>
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-val">4</div>
+      <div class="metric-label">Days/week</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">60 min</div>
+      <div class="metric-label">Per session</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">90 sec</div>
+      <div class="metric-label">Rest time</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">15 min</div>
+      <div class="metric-label">HIIT/day</div>
+    </div>
+  </div>
+</section>
+
+<div class="schedule-strip">
+  <div class="schedule-inner">
+    <div class="sched-day active-day"><div class="sday">Mon</div><div class="sname">Push</div></div>
+    <div class="sched-day active-day"><div class="sday">Tue</div><div class="sname">Pull</div></div>
+    <div class="sched-day rest-day"><div class="sday">Wed</div><div class="sname">Rest</div></div>
+    <div class="sched-day active-day"><div class="sday">Thu</div><div class="sname">Legs</div></div>
+    <div class="sched-day active-day"><div class="sday">Fri</div><div class="sname">Arms</div></div>
+    <div class="sched-day rest-day"><div class="sday">Sat</div><div class="sname">Rest</div></div>
+    <div class="sched-day rest-day"><div class="sday">Sun</div><div class="sname">Rest</div></div>
+  </div>
+</div>
+
+<main>
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay('d1',this)">Day 1 — Push</button>
+    <button class="day-tab" onclick="showDay('d2',this)">Day 2 — Pull</button>
+    <button class="day-tab" onclick="showDay('d3',this)">Day 3 — Legs</button>
+    <button class="day-tab" onclick="showDay('d4',this)">Day 4 — Arms & Core</button>
+  </div>
+
+  <!-- DAY 1 -->
+  <div id="d1" class="day-panel visible">
+    <div class="day-header">
+      <div class="day-label">Monday · Day 1</div>
+      <div class="day-title">Upper Push</div>
+      <div class="day-focus">Chest · Shoulders · Triceps — V-taper foundation</div>
+    </div>
+    <div class="warmup-note">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Warm up 5 min: arm circles, band pull-aparts, 1 light set per main lift
+    </div>
+    <div class="exercise-grid">
+      <div class="ex-card">
+        <div class="ex-num">1</div>
+        <div class="ex-body">
+          <div class="ex-name">Incline barbell bench press</div>
+          <div class="ex-desc">Primary chest builder — incline targets upper chest for a full, aesthetic look</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">6–8 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">2</div>
+        <div class="ex-body">
+          <div class="ex-name">Seated dumbbell shoulder press</div>
+          <div class="ex-desc">Builds shoulder width and mass — key for the V-taper look</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">8–10 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">3</div>
+        <div class="ex-body">
+          <div class="ex-name">Lateral raises (cable or dumbbell)</div>
+          <div class="ex-desc">Isolates the side delts — the #1 exercise for shoulder width. Slow and controlled.</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span><span class="tag tag-tip">slow eccentric</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">4</div>
+        <div class="ex-body">
+          <div class="ex-name">Cable chest fly (low to high)</div>
+          <div class="ex-desc">Constant tension on inner and upper chest for definition</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">5</div>
+        <div class="ex-body">
+          <div class="ex-name">Tricep rope pushdown</div>
+          <div class="ex-desc">Builds the horseshoe shape — key for defined arms</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">6</div>
+        <div class="ex-body">
+          <div class="ex-name">HIIT cardio — treadmill sprints</div>
+          <div class="ex-desc">30 sec sprint / 60 sec walk × 10 rounds. Accelerates fat loss post-lift.</div>
+          <div class="ex-tags"><span class="tag tag-cardio">10 rounds</span><span class="tag tag-rest">15 min total</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div id="d2" class="day-panel">
+    <div class="day-header">
+      <div class="day-label">Tuesday · Day 2</div>
+      <div class="day-title">Upper Pull</div>
+      <div class="day-focus">Back · Biceps · Rear Delts — complete the V-taper</div>
+    </div>
+    <div class="warmup-note">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Warm up 5 min: scapular pull-ups, face pulls with band, cat-cow stretches
+    </div>
+    <div class="exercise-grid">
+      <div class="ex-card">
+        <div class="ex-num">1</div>
+        <div class="ex-body">
+          <div class="ex-name">Pull-ups / lat pulldown</div>
+          <div class="ex-desc">King of back width — wide grip to maximize lat activation</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">6–10 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">2</div>
+        <div class="ex-body">
+          <div class="ex-name">Barbell bent-over row</div>
+          <div class="ex-desc">Builds back thickness and overall mass — overhand grip for upper back focus</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">6–8 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">3</div>
+        <div class="ex-body">
+          <div class="ex-name">Seated cable row (wide bar)</div>
+          <div class="ex-desc">Mid-back and rhomboid detail — squeeze at the peak for max contraction</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">10–12 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">4</div>
+        <div class="ex-body">
+          <div class="ex-name">Face pulls (rope cable)</div>
+          <div class="ex-desc">Rear delt + rotator cuff health — completes the 3D shoulder look. Never skip this.</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">15 reps</span><span class="tag tag-rest">60 sec rest</span><span class="tag tag-tip">never skip</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">5</div>
+        <div class="ex-body">
+          <div class="ex-name">Incline dumbbell curl</div>
+          <div class="ex-desc">Full stretch on the bicep for peak development — slow eccentric</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">10–12 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">6</div>
+        <div class="ex-body">
+          <div class="ex-name">HIIT cardio — rowing machine</div>
+          <div class="ex-desc">20 sec max effort / 40 sec easy × 10 rounds</div>
+          <div class="ex-tags"><span class="tag tag-cardio">10 rounds</span><span class="tag tag-rest">15 min total</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div id="d3" class="day-panel">
+    <div class="day-header">
+      <div class="day-label">Thursday · Day 3</div>
+      <div class="day-title">Lower Body</div>
+      <div class="day-focus">Quads · Hamstrings · Glutes — the metabolic engine</div>
+    </div>
+    <div class="warmup-note">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Warm up: 5 min bike, bodyweight squats × 15, leg swings, hip circles
+    </div>
+    <div class="exercise-grid">
+      <div class="ex-card">
+        <div class="ex-num">1</div>
+        <div class="ex-body">
+          <div class="ex-name">Barbell back squat</div>
+          <div class="ex-desc">The primary compound lift — activates quads, glutes, and core simultaneously</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">5–8 reps</span><span class="tag tag-rest">2 min rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">2</div>
+        <div class="ex-body">
+          <div class="ex-name">Romanian deadlift</div>
+          <div class="ex-desc">Hamstring length and glute definition — control the descent fully</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">8–10 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">3</div>
+        <div class="ex-body">
+          <div class="ex-name">Leg press (feet high + wide)</div>
+          <div class="ex-desc">High foot placement = more glute activation, less knee stress</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12 reps</span><span class="tag tag-rest">90 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">4</div>
+        <div class="ex-body">
+          <div class="ex-name">Walking lunges (dumbbell)</div>
+          <div class="ex-desc">Single-leg stability + quad and glute burn. Great for body composition.</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">10 per leg</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">5</div>
+        <div class="ex-body">
+          <div class="ex-name">Leg curl machine</div>
+          <div class="ex-desc">Isolates hamstrings for balanced, aesthetic leg development</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">6</div>
+        <div class="ex-body">
+          <div class="ex-name">Steady-state cardio — incline walk</div>
+          <div class="ex-desc">15 min at 6–8% incline. Preserves muscle while burning fat post heavy lift.</div>
+          <div class="ex-tags"><span class="tag tag-cardio">1 session</span><span class="tag tag-rest">15 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div id="d4" class="day-panel">
+    <div class="day-header">
+      <div class="day-label">Friday · Day 4</div>
+      <div class="day-title">Arms & Core</div>
+      <div class="day-focus">Biceps · Triceps · Abs · Obliques — aesthetic finisher</div>
+    </div>
+    <div class="warmup-note">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Warm up 5 min: light band curls, tricep pushdowns, dead bugs × 10
+    </div>
+    <div class="exercise-grid">
+      <div class="ex-card">
+        <div class="ex-num">1</div>
+        <div class="ex-body">
+          <div class="ex-name">EZ-bar curl</div>
+          <div class="ex-desc">Elbow-friendly mass builder for bicep peak</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">8–10 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">2</div>
+        <div class="ex-body">
+          <div class="ex-name">Skull crushers (EZ-bar)</div>
+          <div class="ex-desc">Long head tricep builder — the part that shows most when arms are relaxed</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">8–10 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">3</div>
+        <div class="ex-body">
+          <div class="ex-name">Hammer curl (alternating)</div>
+          <div class="ex-desc">Builds the brachialis — makes arms look thicker from all angles</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">10–12 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">4</div>
+        <div class="ex-body">
+          <div class="ex-name">Overhead cable tricep extension</div>
+          <div class="ex-desc">Full stretch on the long head — superset with hammer curls for efficiency</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">5</div>
+        <div class="ex-body">
+          <div class="ex-name">Cable crunches</div>
+          <div class="ex-desc">Weighted ab work — builds thickness in the rectus abdominis</div>
+          <div class="ex-tags"><span class="tag tag-sets">4 sets</span><span class="tag tag-reps">15–20 reps</span><span class="tag tag-rest">45 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">6</div>
+        <div class="ex-body">
+          <div class="ex-name">Hanging leg raises</div>
+          <div class="ex-desc">Lower abs + hip flexors + grip strength. One of the best core aesthetics exercises.</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">12–15 reps</span><span class="tag tag-rest">60 sec rest</span></div>
+        </div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-num">7</div>
+        <div class="ex-body">
+          <div class="ex-name">Russian twists (weighted plate)</div>
+          <div class="ex-desc">Oblique definition — rotate fully each side, control the movement</div>
+          <div class="ex-tags"><span class="tag tag-sets">3 sets</span><span class="tag tag-reps">20 reps total</span><span class="tag tag-rest">45 sec rest</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <section class="principles">
+    <div class="principles-title">Key principles</div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-icon">📈</div>
+        <div class="principle-name">Progressive overload</div>
+        <div class="principle-desc">Add 2.5 kg or 1 extra rep each week. Log every session. This is what separates intermediate from beginner training.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🧠</div>
+        <div class="principle-name">Mind-muscle connection</div>
+        <div class="principle-desc">On pull day especially, feel the lat — don't just lift the bar. Lighter with intent beats heavy and sloppy.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🍽️</div>
+        <div class="principle-name">Abs are made in the kitchen</div>
+        <div class="principle-desc">Core work builds the muscle. A calorie deficit reveals it. Neither alone is enough.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-icon">🦵</div>
+        <div class="principle-name">Never skip legs</div>
+        <div class="principle-desc">Leg day burns the most calories per session and produces the most anabolic hormones. It accelerates fat loss across the whole body.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Built for <span>fat loss + aesthetics</span> · Intermediate · 4 days/week · Gym
+</footer>
+
+<script>
+  function showDay(id, btn) {
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
